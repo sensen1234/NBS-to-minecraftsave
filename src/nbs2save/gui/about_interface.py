@@ -26,7 +26,7 @@ from .studio_style import apply_page_style, label_font, muted_label
 # ── 程序元信息 ──
 
 APP_NAME = "NBS-to-Minecraftsave"
-APP_VERSION = "3.0.0.DEV0"
+APP_VERSION = "3.0.0"
 APP_DESCRIPTION = "将 Note Block Studio 制作的音乐文件 (.nbs) 转换为 Minecraft 中可播放格式的强大工具"
 DEVELOPERS = ["sensen1234"]
 CONTRIBUTORS = ["LY-Xiang", "Lumine1909", "NoteBlockMR", "LeoDreamer2004"]

@@ -84,7 +84,7 @@ class ListeningPanel(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(5)
         heading = QHBoxLayout()
-        heading.addWidget(label_font(SubtitleLabel("空间试听"), 16))
+        heading.addWidget(label_font(SubtitleLabel("空间试听（BETA）"), 16))
         heading.addStretch(1)
         self.place_near_button = QPushButton("监听当前组附近")
         self.place_near_button.setToolTip("将双耳放到当前音符组旁，便于检查距离和声像（此功能仍在开发中，不保证完全可用）")

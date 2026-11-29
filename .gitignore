@@ -227,3 +227,10 @@ last_config.json
 *.swp
 *.swo
 *~
+
+# === 本地打包产物（不提交） ===
+dist/
+build/
+packaging/build_native.py
+packaging/assets/
+*.spec

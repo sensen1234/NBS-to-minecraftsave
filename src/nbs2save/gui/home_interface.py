@@ -152,7 +152,7 @@ class HomeInterface(ScrollArea):
 
     def _initTitle(self):
         self.header = PageHeader(
-            "NBS-to-MinecraftSave", "解放双手，减少无意义的过程",
+            "NBS-to-MinecraftSave", "解放双手，将更多的时间放在制作nbs本身",
             parent=self.scrollWidget,
         )
         self.vBoxLayout.addWidget(self.header)
@@ -163,7 +163,7 @@ class HomeInterface(ScrollArea):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
         self.inputFileCard = _PathCard(
-            "NBS 乐谱", "选择 .nbs 文件，自动查看歌曲概览", "Note Block Studio (*.nbs)", parent=self.fileGroup,
+            "NBS 文件", "选择 .nbs 文件，自动查看歌曲概览", "Note Block Studio (*.nbs)", parent=self.fileGroup,
         )
         layout.addWidget(self.inputFileCard)
         self.vBoxLayout.addWidget(self.fileGroup)
@@ -174,10 +174,10 @@ class HomeInterface(ScrollArea):
         layout = QVBoxLayout(self.insightsCard)
         layout.setContentsMargins(18, 14, 18, 14)
         layout.setSpacing(7)
-        self.songTitleLabel = SubtitleLabel("你的下一首方块音乐", self.insightsCard)
+        self.songTitleLabel = SubtitleLabel("待选择nbs文件", self.insightsCard)
         self.songTitleLabel.setWordWrap(True)
         layout.addWidget(self.songTitleLabel)
-        self.songMetaLabel = muted_label(CaptionLabel("选好乐谱后，这里会显示歌曲信息和音域检查。", self.insightsCard))
+        self.songMetaLabel = muted_label(CaptionLabel("选好nbs文件后，这里会显示歌曲信息和音域检查。", self.insightsCard))
         self.songMetaLabel.setWordWrap(True)
         layout.addWidget(self.songMetaLabel)
         self.metricsWidget = QWidget(self.insightsCard)
@@ -185,7 +185,7 @@ class HomeInterface(ScrollArea):
         metrics.setContentsMargins(0, 3, 0, 3)
         metrics.setSpacing(20)
         self.metricLabels = {}
-        for key, title in (("notes", "音符"), ("layers", "使用轨道"), ("range", "超出音域"), ("custom", "自定义音符")):
+        for key, title in (("notes", "音符数"), ("layers", "使用轨道数"), ("range", "超出音域数"), ("custom", "自定义音符数")):
             column = QVBoxLayout()
             column.setSpacing(2)
             value = SubtitleLabel("—", self.metricsWidget)
@@ -206,7 +206,7 @@ class HomeInterface(ScrollArea):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
         self.outputFileCard = _PathCard(
-            "结构导出位置", "设置文件名或选择保存位置", "Schematic (*.schem);;McFunction (*.mcfunction)",
+            "结构文件导出位置", "设置文件名（保存在程序根目录下）或选择保存位置", "Schematic (*.schem);;McFunction (*.mcfunction)",
             save_mode=True, parent=self.paramGroup,
         )
         self.outputFileCard.browseButton.clicked.disconnect()
@@ -220,7 +220,7 @@ class HomeInterface(ScrollArea):
             self.versionCard.addItem(label, version)
         self.typeCard = _ChoiceField("输出格式", self.paramGroup)
         self.typeCard.addItem("WorldEdit · .schem", "schematic")
-        self.typeCard.addItem("命令函数 · .mcfunction", "mcfunction")
+        self.typeCard.addItem("命令函数（不推荐） · .mcfunction", "mcfunction")
         choices.addWidget(self.versionCard, 1)
         choices.addWidget(self.typeCard, 1)
         layout.addLayout(choices)
@@ -267,7 +267,6 @@ class HomeInterface(ScrollArea):
         layout = QVBoxLayout(self.shortcutWidget)
         layout.setContentsMargins(0, 2, 0, 0)
         layout.setSpacing(8)
-        layout.addWidget(muted_label(CaptionLabel("继续创作", self.shortcutWidget)))
         row = QHBoxLayout()
         row.setSpacing(8)
         self.groupsBtn = PushButton("轨道布局", self.shortcutWidget)
@@ -295,8 +294,8 @@ class HomeInterface(ScrollArea):
         self.songInsights = None
         self.metricsWidget.hide()
         self._analysis_busy = False
-        self.songTitleLabel.setText("正在读取乐谱…" if path.strip() else "你的下一首方块音乐")
-        self.songMetaLabel.setText(Path(path).name if path.strip() else "选好乐谱后，这里会显示歌曲信息和音域检查。")
+        self.songTitleLabel.setText("正在读取文件…" if path.strip() else "你的下一首方块音乐")
+        self.songMetaLabel.setText(Path(path).name if path.strip() else "选好nbs文件后，这里会显示歌曲信息和音域检查。")
         self.analysisStatusLabel.setText("正在准备歌曲概览…" if path.strip() else "选择 NBS 文件后自动分析。")
         if path.strip() and not self._closed:
             self._analysis_timer.start()

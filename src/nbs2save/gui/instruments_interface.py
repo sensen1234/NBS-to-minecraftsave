@@ -95,7 +95,7 @@ class InstrumentsInterface(ScrollArea):
         self.table = TableWidget(table_card)
         self.table.setColumnCount(7)
         self.table.setHorizontalHeaderLabels([
-            "NBS ID", "音色名称", "音色下垫块", "声音 ID", "采样原音键", "OGG 文件", "选择",
+            "NBS ID", "音色名称", "音色下垫块", "声音 ID", "采样原音键（key）", "OGG 文件", "选择",
         ])
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
@@ -354,6 +354,7 @@ class InstrumentsInterface(ScrollArea):
             if candidate not in used:
                 return candidate
         raise ValueError(f"{VANILLA_INSTRUMENT_COUNT}–255 的自定义音色 ID 已用完，请删除不用的音色后再添加。")
+        #真的会有人用完吗？如果真有这么多音色那应该反思下自己的问题吧(
 
     def _next_support(self):
         used = {value if ":" in value else "minecraft:" + value for value in self._used_values(2)}
