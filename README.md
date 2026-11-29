@@ -5,8 +5,8 @@
 <span align="center">
 
 [![Version](https://img.shields.io/github/v/release/sensen1234/NBS-to-minecraftsave?label=Version&color=blue)](https://github.com/sensen1234/NBS-to-minecraftsave/releases)
-[![Python Version](https://img.shields.io/badge/Python-3.10--3.13-brightgreen?logo=python)](https://www.python.org/downloads/)
-[![Minecraft Version](https://img.shields.io/badge/Minecraft-JE%201.13--26.1.1-5C2D91?logo=minecraft)](https://github.com/sensen1234/NBS-to-minecraftsave)
+[![Python Version](https://img.shields.io/badge/Python-3.10--3.15-brightgreen?logo=python)](https://www.python.org/downloads/)
+[![Minecraft Version](https://img.shields.io/badge/Minecraft-JE%201.13--26.3-5C2D91?logo=minecraft)](https://github.com/sensen1234/NBS-to-minecraftsave)
 [![License](https://img.shields.io/github/license/sensen1234/NBS-to-minecraftsave?color=yellow)](https://github.com/sensen1234/NBS-to-minecraftsave/blob/master/LICENSE)
 [![GitHub issues](https://img.shields.io/github/issues/sensen1234/NBS-to-minecraftsave?color=important)](https://github.com/sensen1234/NBS-to-minecraftsave/issues)
 [![GitHub stars](https://img.shields.io/github/stars/sensen1234/NBS-to-minecraftsave?style=social)](https://github.com/sensen1234/NBS-to-minecraftsave/stargazers)
