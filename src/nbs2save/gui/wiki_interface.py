@@ -5,7 +5,7 @@ wiki_content.py 由 tools/generate_wiki_ui.py 从 wiki.md 自动生成，
 包含结构化数据 (add_heading / add_paragraph / add_table / ...)。
 本模块遍历这些数据，动态创建 QFluentWidgets 组件完成渲染。
 """
-#include <xxxx.h/sh
+
 import os
 import re
 
